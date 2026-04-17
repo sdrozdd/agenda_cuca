@@ -11,45 +11,39 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,-apple-system,sans-serif;background:#f0eef8;min-height:100vh;color:#1a1a1a;padding-bottom:80px}
-
-.header{background:linear-gradient(135deg,#7F77DD,#534AB7);color:#fff;padding:env(safe-area-inset-top,16px) 20px 0;padding-top:max(env(safe-area-inset-top),16px)}
+.header{background:linear-gradient(135deg,#7F77DD,#534AB7);color:#fff;padding:max(env(safe-area-inset-top),16px) 20px 0}
 .header-inner{padding-bottom:12px}
 .header h1{font-size:20px;font-weight:600;letter-spacing:-.4px}
 .header-sub{font-size:12px;opacity:.75;margin-top:2px}
 .tabs{display:flex;background:rgba(255,255,255,.18);border-radius:10px;margin-top:10px;padding:3px;gap:3px}
 .tab{flex:1;text-align:center;padding:8px 0;font-size:13px;border-radius:8px;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.65);font-family:inherit;transition:all .2s}
 .tab.active{background:#fff;color:#534AB7;font-weight:600}
-
 .section{display:none;padding:16px 16px 0}
 .section.active{display:block}
-
 .card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
 .card-title{font-size:11px;font-weight:600;color:#9990e0;text-transform:uppercase;letter-spacing:.7px;margin-bottom:16px}
-
 label{display:block;font-size:13px;color:#666;margin-bottom:5px;margin-top:14px}
 label:first-of-type{margin-top:0}
 input[type=text],input[type=datetime-local],textarea{width:100%;padding:12px 14px;border:1.5px solid #e8e5f5;border-radius:10px;font-size:15px;background:#faf9ff;color:#1a1a1a;font-family:inherit;-webkit-appearance:none;transition:border-color .2s}
 input:focus,textarea:focus{outline:none;border-color:#7F77DD;background:#fff}
 textarea{resize:none;height:76px;line-height:1.5}
-
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .chip{padding:8px 16px;border-radius:20px;font-size:13px;border:1.5px solid #e0ddf5;background:#faf9ff;cursor:pointer;transition:all .15s;color:#555;font-family:inherit}
 .chip.on{background:#7F77DD;border-color:#7F77DD;color:#fff;font-weight:500}
-
 .btn{width:100%;padding:15px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:18px;transition:transform .1s,opacity .15s}
 .btn:active{transform:scale(.98);opacity:.85}
 .btn-primary{background:#7F77DD;color:#fff}
 .btn-secondary{background:#fff;color:#7F77DD;border:1.5px solid #c5c0f0;margin-top:10px}
-
-.notif-banner{display:flex;align-items:center;gap:12px;background:#fff7e6;border:1.5px solid #f5c67a;border-radius:12px;padding:14px;margin-bottom:14px}
-.notif-banner .icon{font-size:22px;flex-shrink:0}
-.notif-banner p{font-size:13px;color:#7a5800;line-height:1.5}
-.notif-banner strong{font-weight:600}
-
+.banner{display:flex;align-items:flex-start;gap:12px;border-radius:12px;padding:14px;margin-bottom:14px;border:1.5px solid}
+.banner-warn{background:#fff7e6;border-color:#f5c67a}
+.banner-ok{background:#e2f5ee;border-color:#5DCAA5}
+.banner-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.banner p{font-size:13px;line-height:1.55}
+.banner-warn p{color:#7a5800}
+.banner-ok p{color:#0f6e56}
 .empty{text-align:center;padding:56px 20px}
 .empty-icon{font-size:48px;margin-bottom:14px}
 .empty p{font-size:14px;color:#999;line-height:1.6}
-
 .ev-card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .ev-bar{width:4px;border-radius:4px;background:#7F77DD;align-self:stretch;flex-shrink:0;min-height:40px}
 .ev-bar.soon{background:#E5A623}
@@ -65,15 +59,12 @@ textarea{resize:none;height:76px;line-height:1.5}
 .tag-hoy{background:#fde8e8;color:#c0392b}
 .ev-del{width:32px;height:32px;border-radius:9px;border:1.5px solid #f0ece0;background:#fff8f5;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:#D85A30;font-family:inherit}
 .ev-del:active{transform:scale(.9)}
-
 .group-label{font-size:11px;font-weight:600;color:#9990e0;text-transform:uppercase;letter-spacing:.6px;padding:6px 0 8px;margin-top:4px}
-
 .step{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
 .step-num{width:26px;height:26px;border-radius:50%;background:#7F77DD;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
 .step-text{font-size:13px;color:#444;line-height:1.6;padding-top:3px}
 .step-text strong{color:#1a1a1a}
-
-.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);left:50%;transform:translateX(-50%) translateY(80px);background:#2c2a3e;color:#fff;padding:11px 22px;border-radius:22px;font-size:13px;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:999;pointer-events:none;font-family:system-ui}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);left:50%;transform:translateX(-50%) translateY(80px);background:#2c2a3e;color:#fff;padding:11px 22px;border-radius:22px;font-size:13px;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:999;pointer-events:none}
 .toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -82,7 +73,7 @@ textarea{resize:none;height:76px;line-height:1.5}
 <div class="header">
   <div class="header-inner">
     <h1>📅 Mi Agenda</h1>
-    <div class="header-sub" id="hdate">Cargando...</div>
+    <div class="header-sub" id="hdate"></div>
     <div class="tabs">
       <button class="tab active" onclick="go('nueva')">＋ Nueva</button>
       <button class="tab" onclick="go('lista')">Eventos</button>
@@ -91,12 +82,8 @@ textarea{resize:none;height:76px;line-height:1.5}
   </div>
 </div>
 
-<!-- NUEVA -->
 <div class="section active" id="tab-nueva">
-  <div id="notif-warn" class="notif-banner" style="display:none">
-    <div class="icon">🔔</div>
-    <p><strong>Activá las notificaciones</strong> para recibir los recordatorios. Tocá el botón de abajo o permitilo desde la configuración del browser.</p>
-  </div>
+  <div id="notif-banner"></div>
   <div class="card">
     <div class="card-title">Nuevo recordatorio</div>
     <label>¿Qué tenés que hacer?</label>
@@ -113,50 +100,200 @@ textarea{resize:none;height:76px;line-height:1.5}
       <button class="chip" data-v="0" onclick="pick(this)">A la hora exacta</button>
     </div>
     <button class="btn btn-primary" onclick="addEv()">Guardar recordatorio ✓</button>
-    <button class="btn btn-secondary" onclick="askNotif()">🔔 Activar notificaciones</button>
+    <button class="btn btn-secondary" id="btn-notif" onclick="askNotif()">🔔 Activar notificaciones</button>
   </div>
 </div>
 
-<!-- LISTA -->
 <div class="section" id="tab-lista">
   <div id="evlist"></div>
 </div>
 
-<!-- AYUDA -->
 <div class="section" id="tab-ayuda">
   <div class="card">
     <div class="card-title">Cómo instalarla como app</div>
     <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Chrome Android:</strong> menú (⋮) → "Agregar a pantalla de inicio"</div></div>
     <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Safari iPhone:</strong> botón compartir (□↑) → "Agregar a pantalla de inicio"</div></div>
-    <div class="step"><div class="step-num">3</div><div class="step-text">Tocá el ícono desde la pantalla de inicio, <strong>activá las notificaciones</strong> cuando te lo pida</div></div>
-    <div class="step"><div class="step-num">4</div><div class="step-text">¡Listo! Los recordatorios van a llegar <strong>aunque tengas el celular bloqueado</strong></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text">Abrila desde el ícono y <strong>activá las notificaciones</strong> cuando te lo pida</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text">¡Listo! Los recordatorios llegan <strong>aunque el celular esté bloqueado</strong></div></div>
   </div>
   <div class="card">
-    <div class="card-title">A tener en cuenta</div>
-    <p style="font-size:13px;color:#555;line-height:1.7">Los eventos se guardan en este celular, no en la nube. Si borrás el historial del browser se pierden. <strong>Recomendación:</strong> guardala como app en la pantalla de inicio para que las notificaciones funcionen mejor.</p>
+    <div class="card-title">Importante</div>
+    <p style="font-size:13px;color:#555;line-height:1.7">Los eventos se guardan en este celular. Si borrás el historial del browser se pierden. Para notificaciones con pantalla bloqueada, la app tiene que estar instalada desde la pantalla de inicio.</p>
   </div>
 </div>
 
 <div class="toast" id="t"></div>
 
+<!-- SERVICE WORKER INLINE -->
+<script id="sw-src" type="text/sw-source">
+const CACHE='agenda-v1';
+const SK='mi_agenda_v3';
+
+// Cada 60 segundos revisamos si hay que disparar alguna notificación
+self.addEventListener('periodicsync',e=>{
+  if(e.tag==='check-reminders') e.waitUntil(checkAndFire());
+});
+
+// Fallback: alarm via postMessage desde la página
+self.addEventListener('message',e=>{
+  if(e.data&&e.data.type==='CHECK') checkAndFire();
+});
+
+async function checkAndFire(){
+  const clients=await self.clients.matchAll();
+  // Leer eventos desde IndexedDB (compartido con la página)
+  const evs=await readEventsFromIDB();
+  const now=Date.now();
+  let changed=false;
+  for(const ev of evs){
+    if(ev.fired) continue;
+    const fireAt=new Date(ev.dt).getTime()-(ev.remMin*60*1000);
+    if(now>=fireAt && now<fireAt+120000){
+      await self.registration.showNotification('📅 '+ev.title,{
+        body:(ev.notes?ev.notes+'\n':'')+formatDt(ev.dt),
+        icon:'/agenda_cuca/icon.png',
+        tag:ev.id,
+        requireInteraction:true,
+        data:{url:self.registration.scope}
+      });
+      ev.fired=true;
+      changed=true;
+    }
+  }
+  if(changed) await writeEventsToIDB(evs);
+}
+
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();
+  e.waitUntil(clients.openWindow(e.notification.data&&e.notification.data.url||self.registration.scope));
+});
+
+// IndexedDB helpers
+function openDB(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('AgendaDB',1);
+    r.onupgradeneeded=e=>e.target.result.createObjectStore('events',{keyPath:'id'});
+    r.onsuccess=e=>res(e.target.result);
+    r.onerror=rej;
+  });
+}
+async function readEventsFromIDB(){
+  const db=await openDB();
+  return new Promise((res,rej)=>{
+    const tx=db.transaction('events','readonly');
+    const req=tx.objectStore('events').getAll();
+    req.onsuccess=e=>res(e.target.result||[]);
+    req.onerror=rej;
+  });
+}
+async function writeEventsToIDB(evs){
+  const db=await openDB();
+  return new Promise((res,rej)=>{
+    const tx=db.transaction('events','readwrite');
+    const store=tx.objectStore('events');
+    store.clear();
+    evs.forEach(ev=>store.put(ev));
+    tx.oncomplete=res;
+    tx.onerror=rej;
+  });
+}
+
+function formatDt(dt){
+  const d=new Date(dt);
+  return d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})+' a las '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
+}
+</script>
+
 <script>
-const SK='mi_agenda_v2';
-let evs=JSON.parse(localStorage.getItem(SK)||'[]');
+// ── Registrar Service Worker desde blob ──────────────────────────────────────
+const SW_CODE = document.getElementById('sw-src').textContent;
+let swReg = null;
+
+async function registerSW(){
+  if(!('serviceWorker' in navigator)) return;
+  try {
+    const blob = new Blob([SW_CODE], {type:'application/javascript'});
+    const swURL = URL.createObjectURL(blob);
+    swReg = await navigator.serviceWorker.register(swURL, {scope:'./'});
+    console.log('SW registrado');
+  } catch(e){
+    console.warn('SW no disponible:', e);
+  }
+}
+
+// ── IndexedDB (compartida con SW) ────────────────────────────────────────────
+function openDB(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('AgendaDB',1);
+    r.onupgradeneeded=e=>e.target.result.createObjectStore('events',{keyPath:'id'});
+    r.onsuccess=e=>res(e.target.result);
+    r.onerror=rej;
+  });
+}
+async function readIDB(){
+  const db=await openDB();
+  return new Promise((res,rej)=>{
+    const tx=db.transaction('events','readonly');
+    const req=tx.objectStore('events').getAll();
+    req.onsuccess=e=>res(e.target.result||[]);
+    req.onerror=rej;
+  });
+}
+async function writeIDB(evs){
+  const db=await openDB();
+  return new Promise((res,rej)=>{
+    const tx=db.transaction('events','readwrite');
+    const store=tx.objectStore('events');
+    store.clear();
+    evs.forEach(ev=>store.put(ev));
+    tx.oncomplete=res;
+    tx.onerror=rej;
+  });
+}
+
+// ── Estado ───────────────────────────────────────────────────────────────────
+let evs=[];
 let selMin=15;
 
-function save(){localStorage.setItem(SK,JSON.stringify(evs));}
-
-function init(){
+async function init(){
+  await registerSW();
   const now=new Date();
   document.getElementById('hdate').textContent=now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const dt=document.getElementById('ev-dt');
   const d=new Date(now.getTime()+60*60*1000);
   d.setSeconds(0);
   dt.value=d.toISOString().slice(0,16);
-  checkNotifStatus();
+  evs=await readIDB();
+  updateNotifBanner();
   renderList();
-  rearmAll();
-  setInterval(checkFire,30000);
+  // Fallback loop: pingea al SW cada 60s para revisar recordatorios
+  setInterval(pingSW, 60000);
+  pingSW();
+}
+
+function pingSW(){
+  if(swReg&&swReg.active) swReg.active.postMessage({type:'CHECK'});
+  // También disparamos directamente desde la página si está abierta
+  checkFire();
+}
+
+function checkFire(){
+  const now=Date.now();
+  evs.forEach(async ev=>{
+    if(ev.fired) return;
+    const fireAt=new Date(ev.dt).getTime()-(ev.remMin*60*1000);
+    if(now>=fireAt&&now<fireAt+120000){
+      if(Notification.permission==='granted'){
+        new Notification('📅 '+ev.title,{
+          body:(ev.notes?ev.notes+'\n':'')+formatDt(ev.dt),
+          tag:ev.id,
+          requireInteraction:true
+        });
+      }
+      ev.fired=true;
+      await writeIDB(evs);
+    }
+  });
 }
 
 function go(t){
@@ -164,7 +301,7 @@ function go(t){
     document.querySelectorAll('.tab')[i].classList.toggle('active',n===t);
     document.getElementById('tab-'+n).classList.toggle('active',n===t);
   });
-  if(t==='lista')renderList();
+  if(t==='lista') renderList();
 }
 
 function pick(el){
@@ -176,68 +313,52 @@ function pick(el){
 async function askNotif(){
   if(!('Notification' in window)){toast('Tu browser no soporta notificaciones');return;}
   const p=await Notification.requestPermission();
-  if(p==='granted'){toast('¡Notificaciones activadas! 🎉');document.getElementById('notif-warn').style.display='none';}
-  else toast('Permiso denegado. Habilitalo desde la config del browser.');
+  updateNotifBanner();
+  if(p==='granted') toast('¡Notificaciones activadas! 🎉');
+  else toast('Permiso denegado. Habilitalo en la config del browser.');
 }
 
-function checkNotifStatus(){
-  if(!('Notification' in window)||Notification.permission!=='granted'){
-    document.getElementById('notif-warn').style.display='flex';
+function updateNotifBanner(){
+  const b=document.getElementById('notif-banner');
+  const btn=document.getElementById('btn-notif');
+  if(!('Notification' in window)){
+    b.innerHTML=`<div class="banner banner-warn"><div class="banner-icon">⚠️</div><p>Tu browser no soporta notificaciones. Usá Chrome o Firefox.</p></div>`;
+    btn.style.display='none';
+    return;
+  }
+  if(Notification.permission==='granted'){
+    b.innerHTML=`<div class="banner banner-ok"><div class="banner-icon">✅</div><p><strong>Notificaciones activadas.</strong> Los recordatorios van a llegar solos.</p></div>`;
+    btn.style.display='none';
+  } else {
+    b.innerHTML=`<div class="banner banner-warn"><div class="banner-icon">🔔</div><p><strong>Activá las notificaciones</strong> para recibir los recordatorios. Tocá el botón de abajo.</p></div>`;
+    btn.style.display='block';
   }
 }
 
-function addEv(){
+async function addEv(){
   const title=document.getElementById('ev-title').value.trim();
   const dt=document.getElementById('ev-dt').value;
   const notes=document.getElementById('ev-notes').value.trim();
   if(!title){toast('Escribí qué tenés que hacer');return;}
   if(!dt){toast('Elegí fecha y hora');return;}
   if(new Date(dt)<=new Date()){toast('La fecha tiene que ser en el futuro');return;}
+  if(Notification.permission!=='granted'){
+    toast('Primero activá las notificaciones 🔔');
+    await askNotif();
+    if(Notification.permission!=='granted') return;
+  }
   const ev={id:Date.now().toString(),title,dt,notes,remMin:selMin,fired:false};
   evs.unshift(ev);
-  save();
+  await writeIDB(evs);
   document.getElementById('ev-title').value='';
   document.getElementById('ev-notes').value='';
   toast('Recordatorio guardado ✓');
-  armTimer(ev);
   go('lista');
 }
 
-function armTimer(ev){
-  if(Notification.permission!=='granted')return;
-  const fireAt=new Date(ev.dt).getTime()-(ev.remMin*60*1000);
-  const delay=fireAt-Date.now();
-  if(delay<0||delay>7*24*60*60*1000)return;
-  setTimeout(()=>fire(ev.id),delay);
-}
-
-function rearmAll(){
-  evs.filter(e=>!e.fired).forEach(armTimer);
-}
-
-function checkFire(){
-  const now=Date.now();
-  evs.forEach(ev=>{
-    if(ev.fired)return;
-    const fireAt=new Date(ev.dt).getTime()-(ev.remMin*60*1000);
-    if(now>=fireAt&&now<fireAt+60000) fire(ev.id);
-  });
-}
-
-function fire(id){
-  const ev=evs.find(e=>e.id===id);
-  if(!ev||ev.fired)return;
-  if(Notification.permission!=='granted')return;
-  const labels={1440:'mañana',60:'en 1 hora',15:'en 15 minutos',0:'¡ahora!'};
-  const body=(ev.notes?ev.notes+'\n':'')+formatDt(ev.dt);
-  new Notification('📅 '+ev.title,{body,tag:id,requireInteraction:true});
-  evs=evs.map(e=>e.id===id?{...e,fired:true}:e);
-  save();
-}
-
-function delEv(id){
+async function delEv(id){
   evs=evs.filter(e=>e.id!==id);
-  save();
+  await writeIDB(evs);
   renderList();
   toast('Evento eliminado');
 }
@@ -251,15 +372,15 @@ function renderList(){
     c.innerHTML=`<div class="empty"><div class="empty-icon">🗓️</div><p>No tenés eventos todavía.<br>Creá uno en "+ Nueva".</p></div>`;
     return;
   }
+  const labels={1440:'Aviso 24hs antes',60:'Aviso 1hs antes',15:'Aviso 15 min antes',0:'Aviso a la hora exacta'};
   let h='';
   if(up.length){
     h+=`<div class="group-label">Próximos — ${up.length}</div>`;
     up.forEach(ev=>{
       const diff=(new Date(ev.dt)-now)/60000;
-      const bar=diff<=60?'urgent':diff<=60*24?'soon':'';
-      const labels={1440:'Aviso 24hs antes',60:'Aviso 1hs antes',15:'Aviso 15 min antes',0:'Aviso a la hora exacta'};
+      const bar=diff<=60?'urgent':diff<=1440?'soon':'';
       let tags=`<span class="tag tag-hora">${labels[ev.remMin]||''}</span>`;
-      if(diff<=60&&diff>0)tags+=`<span class="tag tag-hoy">¡Muy pronto!</span>`;
+      if(diff<=60&&diff>0) tags+=`<span class="tag tag-hoy">¡Muy pronto!</span>`;
       h+=evCard(ev,bar,tags);
     });
   }
